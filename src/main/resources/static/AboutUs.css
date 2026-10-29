@@ -1,0 +1,108 @@
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: #4a4a4a;
+        background-color: #fffafa;
+    }
+    h1, h2, h3 {
+        font-family: 'Playfair Display', serif;
+        color: #3d2c33;
+    }
+
+    /* Top banner linear-gradient(135deg, #f8d7e0 0%, #fbe9ee 50%, #f3d9f5 100%);*/
+    .hero {
+        background:  #fbf6f0;
+        padding: 90px 0;
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: 3.2rem;
+    }
+    .hero .lead {
+        font-weight: 300;
+        color: #7a5c68;
+    }
+
+    /* Section titles with small line */
+    .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: #d86a8f;
+        margin: 12px auto 0;
+        border-radius: 2px;
+    }
+
+    /* Numbers */
+    .stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.6rem;
+        color: #d86a8f;
+    }
+
+    /* Cards */
+    .value-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(216, 106, 143, 0.12);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .value-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 14px 30px rgba(216, 106, 143, 0.25);
+    }
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+        border-radius: 50%;
+        background: #fde4ec;
+        color: #d86a8f;
+        font-size: 1.9rem;
+        margin: 0 auto 18px;
+    }
+
+    /* Contacts */
+    .contact-box {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+    .contact-item i {
+        font-size: 1.4rem;
+        color: #d86a8f;
+        margin-right: 15px;
+        width: 30px;
+    }
+    .contact-item a {
+        color: #4a4a4a;
+        text-decoration: none;
+    }
+    .contact-item a:hover {
+        color: #d86a8f;
+    }
+
+    .btn-pink {
+         background: #d86a8f;
+
+        color: #fff;
+        border-radius: 30px;
+        padding: 12px 36px;
+        border: none;
+    }
+    .btn-pink:hover {
+        background: #c0577b;
+        color: #fff;
+    }
+  </style>

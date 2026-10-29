@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title> Sign up </title>
+    <link  rel="stylesheet"  href="style.css">
+</head>
+<body>
+<div class="login-box">
+    <span style="position: absolute; top: 8px; right: 12px; cursor: pointer; font-size: 18px; color:
+    #5a4030; line-height: 1;" onclick="window.location.href='/'">✕</span>
+
+    <h2> You need to sign up to add products to your cart </h2>
+
+<form method="post" action="/registerUser">
+
+  <input type="text" name="username" placeholder="Username">
+
+    <input type="password" name="password" placeholder="Password">
+    <div th:if="${param.empty}" style="color:red;">
+
+        Please fill in all fields
+    </div>
+    <div th:if="${param.error}" style="color:red;">
+           This username already exists
+    </div>
+    <br>
+    <button type="submit"> Confirm registration</button>
+
+</form>
+
+    <br>
+
+    <form action="/" method="get">
+        <button type="submit"  > Home  </button>
+    </form>
+    </div>
+</body>
+
+</div>
+</html>

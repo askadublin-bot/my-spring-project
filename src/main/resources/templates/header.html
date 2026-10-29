@@ -1,0 +1,63 @@
+<!-- Header -->
+<div th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+        <header class="bg-light border-bottom shadow-sm">
+            <div class="container d-flex justify-content-between align-items-center py-3">
+                <h1 class="h4 m-0">💄  Bella Cosmetics </h1>
+                <!-- ПОИСК здесь-->
+                <form action="/sort/sort/filter" method="get" class="header-search">
+                    <input type="hidden" name="category" value="ALL">
+                    <input type="text" name="keyword" placeholder="Search products..." aria-label="Search">
+                    <button type="submit">🔍</button>
+                </form>
+                <nav class="d-flex gap-3 align-items-center flex-wrap">
+
+                    <a href="/" class="text-dark text-decoration-none">Home  </a>
+
+                    <!-- Категории с подменю -->
+
+                    <div class="position-relative category-dropdown">
+
+                        <a href="#" class="text-dark text-decoration-none" id="categoryLink">Categories</a>
+                        <ul class="dropdown-menu-custom">
+                            <li><a href="/sort/sort?category=SKINCARE">Skincare</a></li>
+                            <li><a href="/sort/sort?category=MAKEUP">Makeup</a></li>
+                            <li><a href="/sort/sort?category=HAIRCARE">Haircare</a></li>
+                            <li><a href="/sort/sort?category=PERFUME">Perfume</a></li>
+                            <li><a href="/sort/sort?category=ALL">All categories</a></li>
+                        </ul>
+
+                    </div>
+                     <a href="/aboutUs" class="text-dark text-decoration-none">About us</a>
+
+                      <!-- Registration with submenu -->  <!-- Регистрация с подменю -->
+                    <a href="/login" class="text-dark text-decoration-none">Admin login</a>
+
+
+
+<a th:if="${session.username == null}" href="/authorUser" class="text-dark text-decoration-none">Log in</a>
+
+<span th:if="${session.username != null}"> 👤
+    <span style="text-transform: uppercase; color:red;" th:text="${session.username}"></span>
+    <a href="/logoutCart" class="text-dark text-decoration-none ms-2">Log out</a>
+</span>
+
+
+                       </span>
+                    <a href="/cart" class="text-dark text-decoration-none"> 🛒 Cart (<span th:text="${cartCount}">0</span>)</a>
+
+                   </nav>
+
+               </div>
+            <script>
+                window.addEventListener('click', function(e) {
+                    if (!e.target.closest('.category-dropdown')) {
+                        document.querySelectorAll('.dropdown-menu-custom').forEach(menu => {
+                            menu.style.display = 'none';
+                        });
+                    }
+                });
+            </script>
+           </header>
+       </div>
+
+

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<link  rel="stylesheet"  href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+</head>
+
+<body>
+<div class="login-box">
+<!--  маленькое окно
+<div class="login-box">
+    <span style="position: absolute; top: 8px; right: 12px;
+    cursor: pointer; font-size: 18px; color: #5a4030; line-height: 1;" onclick="history.back()">✕</span> -->
+    <span style="position: absolute; top: 8px; right: 12px; cursor: pointer; font-size: 18px; color: #5a4030;
+    line-height: 1;" onclick="window.location.href='/'">✕</span>
+    <br>
+    <h2> Access denied. This page is for administrators only </h2>
+    <form method="post" action="/login">
+
+        <br>
+        <input name="username" placeholder="Login">
+        <br>
+        <input name="password" type="password" placeholder="Password">
+        <button type="submit" > Admin login </button>
+    </form>
+    <form action="/" method="get">
+        <button type="submit"  > Home  </button>
+    </form>
+
+    <p th:if="${param.error}" class="login-error">
+        Invalid username or password
+    </p>
+
+</div>
+
+</div>
+</body>
+</html>

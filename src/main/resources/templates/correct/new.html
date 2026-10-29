@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить товар</title>
+    <link rel="stylesheet" href="/new.css">
+</head>
+<body>
+<div class="container">
+    <h1>Добавление товара</h1>
+    <form class="product-form" action="/correct/save" method="post"  enctype="multipart/form-data"  >
+        <div class="form-group">
+            <label for="name">Название</label>
+            <input type="text" id="name" name="name" required     pattern="[A-Za-zА-Яа-яЁё0-9 ]*"
+                   oninput="this.value = this.value.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, '')"
+                   placeholder="Название товара"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="brand">Бренд</label>
+            <input type="text" id="brand" name="brand"   required  pattern="[A-Za-zА-Яа-яЁё0-9 ]*"
+                   oninput="this.value = this.value.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, '')"
+                   placeholder="Название бренда"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="price">Цена</label>
+            <input type="number" id="price" name="price" step="0.01" required   placeholder="Стоимость в цифрах">
+
+        </div>
+
+        <div class="form-group">
+            <label for="category">Категория</label>
+            <select id="category" name="category" required>
+                <option value="SKINCARE">Уход</option>
+                <option value="MAKEUP">Макияж</option>
+                <option value="PERFUME">Парфюм</option>
+                <option value="HAIRCARE">Волосы</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="volume">Объем</label>
+            <input type="text" id="volume" name="volume"  required   pattern="[A-Za-zА-Яа-яЁё0-9 ]*"
+                   oninput="this.value = this.value.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, '')"
+                   placeholder="Объем в ml/l, шт ">
+        </div>
+
+        <div class="form-group">
+           <!--- <input type="number" id="inStock" name="inStock" required> -->
+            <label for="inStock">Наличие</label>
+            <select id="inStock" name="inStock" required>
+                <option value="1" th:selected="${product.inStock == 1}">В наличии</option>
+                <option value="0" th:selected="${product.inStock == 0}">Нет в наличии</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Кол-во</label>
+            <input type="number" id="amount" name="amount"  required
+                   placeholder="Количество в цифрах">
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description"     pattern="[A-Za-zА-Яа-яЁё0-9 ]*"
+                      oninput="this.value = this.value.replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, '')"
+                      placeholder="Описание товара" required
+            ></textarea>
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="imageUrl"> Ссылка на изображение</label>
+           <!--- <input type="text" id="imageUrl" name="imageUrl"> -->
+            <input type="file" id="imageUrl" name="imageUrl" required placeholder="Введите рисунок товара"
+             accept="image/*"      class="form control">
+
+             <small style="color: blue;">
+                 Только изображения (jpg). Размер до 2MB. Рекомендуемый формат: квадрат (1:1), например 800x800 px.
+             </small>
+            <p id="fileError" style="color:red; font-size:13px;"></p>
+
+
+        </div>
+          <div class="form-actions1">
+                <button class="add-btn" type="submit">Сохранить</button>
+                <a class="add-btn " href="/correct/correct" style="text-decoration: none;"> Вернуться на страницу редактирования </a>
+               </div>
+    </form>
+
+</div>
+</body>
+<script>
+    document.getElementById("imageUrl").addEventListener("change", function () {
+
+        const file = this.files[0];
+        const error = document.getElementById("fileError");
+
+        error.textContent = "";
+
+        if (!file) return;
+
+        // проверка типа
+        const allowed = ["image/jpeg", "image/jpg"];
+
+        if (!allowed.includes(file.type)) {
+            error.textContent = "Формат не соответствует! Только JPG/JPEG";
+            this.value = ""; // очищаем файл
+            return;
+        }
+
+        // проверка размера (2MB)
+        if (file.size > 1 * 1024 * 1024) {
+            error.textContent = "Файл слишком большой (макс 2MB)";
+            this.value = "";
+            return;
+        }
+    });
+</script>
+</html>

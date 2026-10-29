@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="/order.css">
+    <title> Your order </title>
+</head>
+<body>
+<div class="order-container">
+
+
+    <div class="text-center">
+        <h2 class=" lead fw-bold" > Your order is confirmed 🎉 </h2>
+       <h2 class="lead fw-bold"> Thank you for your order! </h2>
+        <small th:if="${order != null}">
+            Order № <span th:text="${order.id}">1</span>
+            from <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"> date </span>
+        </small>
+    </div>
+
+    <div class="">
+        <table class="table " th:if="${order != null and order.orderItems != null}">
+            <thead>
+            <tr>
+                <th> Product </th>
+                <th class="text-center"> Quantity </th>
+                <th class="text-end"> Price </th>
+                <th class="text-end"> Sum up </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${order.orderItems}">
+                <td th:text="${item.product != null ? item.product.name : 'Неизвестный товар'}"> Product name </td>
+                <td class="text-center" th:text="${item.quantity}">1</td>
+                <td class="text-end" th:text="${item.price}">0</td>
+                <td class="text-end" th:text="${item.price * item.quantity}">0</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between border-top pt-3 order-total" th:if="${order != null}">
+            <span> Total : </span>
+            <span th:text="${order.total}">0</span>
+        </div>
+
+
+        <div class="order-actions">
+            <a href="/orders" class="btn btn-sm btn-cappuccino"> Order history </a>
+            <a href="/" class="btn btn-sm btn-cappuccino"> Home </a>
+        </div>
+    </div>
+</div>
+
+
+    <div th:insert="~{footer::footer}"></div>
+</div>
+</body>
+</html>

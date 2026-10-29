@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+   background: #F5F5F5;
+     margin: 0;
+       padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+   h1 {
+        text-align: center;
+        color: #3a806b;
+          margin: 0;
+            padding: 0;
+    }
+     background :  #F5F5F5;
+}
+
+.product-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem 0.8rem;
+     padding: 2rem;
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+     font-size: 1rem;
+   }
+
+input, select {
+    padding: 0.4rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: ;
+
+}
+textarea {
+    padding: 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: ;
+        max-width: 800px;
+        max-height: 200px;
+}
+textarea {
+    resize: vertical;
+}
+
+.form-actions1 {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1rem;
+}
+
+.add-btn, .cancel-btn {
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+     margin: 0.4rem 0.3rem ;
+}
+
+.add-btn {
+    background-color: #3a806b;
+    color: white;
+}
+
+.add-btn:hover {
+    background-color: #2f6655;
+}
+
+.cancel-btn {
+    background-color: #aaa;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+}
+
+.cancel-btn:hover {
+    background-color: #888;
+}

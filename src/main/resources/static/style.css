@@ -1,0 +1,212 @@
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+h1, h2, h3, h5 {
+     font-family: "Segoe UI", Arial, sans-serif;
+}
+.banner {
+background-image: url('/img/baner1.png');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+    color: white;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+/* .category-img,*/
+.product-img {
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+.category-wrapper {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    overflow: hidden; /* Обрезает всё, что выходит за круг */
+    margin: 0 auto; /* Центрируем */
+    background: #f8f8f8; /* Можно поставить любой нежный фон */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+footer {
+    background-color: #222;
+}
+
+
+.category-dropdown {
+  position: relative;
+
+}
+
+.dropdown-menu-custom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: none;
+  min-width: 180px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+.dropdown-menu-custom li a {
+  display: block;
+  padding: 8px 20px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.dropdown-menu-custom li a:hover {
+  background-color: #FAEBD7;
+}
+
+.stock-x {
+    color: red;
+    font-weight: bold;
+}
+.card-title {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.card-text {
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+card-id {
+  font-size: 10px;
+    margin-bottom: 4px;
+    color:red
+}
+.btn-sm {
+    font-size: 13px;
+ background: #b08968;
+}
+
+.btn.btn-cappuccino {
+    background-color: #d4c2a3!important;
+    border-color: #b08968 !important;
+    color: #fff !important;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn.btn-cappuccino:hover {
+    background-color: #96704f !important;
+    border-color: #96704f !important;
+    color: #fff !important;
+}
+
+
+.login-box {
+position: relative; /* для крестика прицепить */
+    width: 250px;
+    margin: 60px auto;
+    padding: 16px 16px;
+    border-radius: 10px;
+    background: #fbf6f0;
+    border: 1px solid #e6d5c3;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(110, 80, 50, 0.15);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+.login-box h2,
+.login-box h3 {
+ font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #5a4030;
+}
+
+.login-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    margin: 4px 0;
+    border: 1px solid #dcc7b0;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-box input:focus {
+    border-color: #b08968;
+    box-shadow: 0 0 0 2px rgba(176, 137, 104, 0.25);
+}
+
+.login-box button {
+    width: 80%;
+    padding: 7px;
+    margin-top: 8px;
+    background: #b08968;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.login-box button:hover {
+    background: #96704f;
+}
+
+.login-box button:active {
+    transform: scale(0.98);
+}
+
+.header-search {
+    display: flex;             /* Ставим элементы в ряд */
+    align-items: left;       /* Выравниваем по вертикали */
+    gap: 4px;                  /* Отступ между полем ввода и кнопкой */
+    margin: 0;                 /* Убираем стандартные отступы */
+}
+
+/* Стили для поля ввода, чтобы оно не растягивалось бесконечно */
+
+.header-search input[type="text"] {
+    width: 120px;         /* Задайте фиксированную ширину (можно уменьшить до 120-140px, если нужно еще меньше) */
+    padding: 4px 8px;     /* Уменьшили внутренние отступы (было 6px 12px) */
+    font-size: 12px;      /* Уменьшили размер шрифта текста внутри */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+/* Стили для кнопки поиска */
+.header-search button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 3px 2px;
+}
+

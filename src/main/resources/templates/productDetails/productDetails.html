@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Product</title>
+    <link rel="stylesheet" href="/detailsCard.css">
+</head>
+
+<body>
+<div th:each ="product : ${product}">
+    <div class="card">
+
+        <img th:src="@{'/img/' + ${product.imageUrl}}">
+
+        <div class="info">
+
+            <h2 th:text="${product.name}"></h2>
+            <p class="price" th:text="${'ID ' + product.id}"></p>
+            <p class="price" th:text="${'€' + product.price}"></p>
+
+            <p th:text="${product.description}"></p>
+
+            <p><b>Brand:</b> <span th:text="${product.brand}"></span></p>
+            <p><b>Volume:</b> <span th:text="${product.volume}"></span></p>
+
+            <p>
+                <b>Availability:</b>
+                <span th:text="${product.inStock == 1 ? 'In stock' : 'Out of stock'}"></span>
+            </p>
+
+            <p><b>Quantity:</b> <span th:text="${product.amount}"></span></p>
+
+            <div>
+                <a th:href="@{'/cart/add/' + ${product.id}}"   class="add-btn">
+                    Add to cart
+                </a>
+                <a th:href="${backUrl}" class="add-btn">Back</a>
+                <a href="/"   class="add-btn">
+                    Home
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/order.css">
+    <title>Orders</title>
+</head>
+<body>
+
+<div class="orders-container">
+    <h2>Order history</h2>
+
+    <table class="orders-table" th:if="${not #lists.isEmpty(orders)}">
+        <thead>
+        <tr>
+            <th>Order №</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>User ID</th>
+            <th class="text-end">Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+            <td th:text="${order.user.username}"></td>
+            <td th:text="${order.user.id}"></td>
+            <td class="text-end" th:text="'€' + ${order.total}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="orders-empty" th:if="${#lists.isEmpty(orders)}"> No orders yet.</p>
+
+    <div class="order-actions">
+        <a href="/" class="btn-cappuccino"> Home </a>
+    </div>
+</div>
+
+
+</body>
+</html>

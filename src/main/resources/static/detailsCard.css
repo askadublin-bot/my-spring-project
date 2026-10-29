@@ -1,0 +1,41 @@
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+  .card {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-size: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+  }
+  .info {
+      flex: 1;
+  }
+  .card img {
+      width: 250px;
+      height: 250px;
+      object-fit: contain;
+      background: #f5f5f5;
+      border-radius: 12px;
+      flex-shrink: 0; /* важно — не сжимается */
+  }
+  .add-btn {
+   padding: 3px 8px;
+    /*  background-color: #3a806b;*/
+       background-color: #b08968;
+      color: white;
+      border: none;
+      border-radius: 2px;
+   /*    font-weight: 600;*/
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+          text-decoration: none;
+              margin-right: 10px; /* 👈 расстояние между кнопками */
+                 font-family: 'Open Sans', sans-serif;
+          font-size: 13px;
+  }

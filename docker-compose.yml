@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # 1. Контейнер базы данных MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: cosmetic
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306" # Порт 3307 снаружи, чтобы не было конфликта с Workbench
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # 2. Контейнер моего Spring Boot приложения
+  app:
+    build: .
+    container_name: spring_app
+    restart: always
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/cosmetic?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: rootpassword
+volumes:
+  db_data:

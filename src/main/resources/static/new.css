@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+     padding: 0;
+}
+.container {
+    max-width: 900px;
+    margin: 0;
+    padding: 0;
+    border-radius: 1rem;
+    box-shadow: 0 0 0px rgba(0,0,0,0.05);
+    background: #F5F5F5;
+}
+
+/* заголовок отдельно */
+.container h1 {
+    text-align: center;
+    color: #3a806b;
+    margin: 0;   /* убирает большой gap */
+}
+
+/* Контейнер формы */
+.product-form {
+     display: grid; /* Включает CSS Grid-сетку для размещения элементов в колонках и строках */
+     grid-template-columns: 1fr 1fr; /* Две равные колонки (1fr = одна часть свободного пространства) */
+     gap: 0.8rem 0.8rem; /* Отступы между элементами: 1.2rem по вертикали (между строками), 2rem по горизонтали (между колонками) */
+     margin-top: 0rem; /* Отступ сверху от других элементов страницы (например, заголовка) */
+     padding: 0rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+       background: #F5F5F5;
+}
+
+/* Группы формы (label + поле) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Подписи */
+.product-form label {
+    font-weight: 500;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+/* Инпуты */
+.product-form input,
+.product-form textarea,
+.product-form select {
+    width: 90%;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background-color: #fefefe;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Фокус */
+.product-form input:focus,
+.product-form textarea:focus,
+.product-form select:focus {
+    outline: none;
+    border-color: #3a806b;
+    box-shadow: 0 0 0 2px rgba(58, 128, 107, 0.15);
+}
+
+/* Текстовая область на всю ширину */
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    grid-column: 1 / -1;
+}
+
+/* Кнопки */
+.form-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+
+}
+
+.add-btn {
+    padding: 0.5rem 1.2rem;
+    background-color: #3a806b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+.add-btn:hover {
+    background-color: #2f6655;
+}
+
+.cancel-btn {
+    text-decoration: none;
+}
+
+.cancel-btn:hover {
+    background-color:  #3a806b;
+}
+

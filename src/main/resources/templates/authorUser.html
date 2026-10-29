@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link  rel="stylesheet"  href="style.css">
+</head>
+<body>
+<div class="login-box">
+    <!-- Крестик для возврата назад
+    <span style="position: absolute; top: 8px; right: 12px;
+    cursor: pointer; font-size: 18px; color: #5a4030; line-height: 1;" onclick="history.back()">✕</span> -->
+    <span style="position: absolute; top: 8px; right: 12px; cursor: pointer; font-size: 18px; color: #5a4030;
+    line-height: 1;" onclick="window.location.href='/'">✕</span>
+
+<form method="post" action="/authorUser">
+    <h2> You need to sign up to add products to your cart </h2>
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+    <div th:if="${param.empty}" class="text-danger">
+
+        Fill in your username and password
+    </div>
+    <div th:if="${param.notfound}" style="color:red;">
+        User not found. Please sign up.
+    </div>
+
+    <div th:if="${param.error}" style="color:red;">
+        Invalid username or password
+    </div>
+    <br>
+    <button type="submit"> Log in </button>
+
+</form>
+
+    <form action="/registerUser" method="get">
+        <button type="submit" >  Sign up </button>
+
+</form>
+
+    <form action="/" method="get">
+        <button type="submit"  > Home </button>
+    </form>
+</div>
+</div>
+</body>
+</html>

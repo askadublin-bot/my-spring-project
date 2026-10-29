@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Косметика — Магазин</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans&display=swap" rel="stylesheet">
+
+    <!--  CSS -->
+    <link  rel="stylesheet"  href="style.css">
+</head>
+<body>
+
+
+
+<!-- Banner -->
+<section class="banner">
+    <div class="text-center">
+        <h2 class="display-4 fw-bold">Весенняя коллекция</h2>
+        <p class="lead">Натуральная косметика для тебя</p>
+        <a href="#popular" class="btn btn-light px-4 mt-3">Смотреть</a>
+    </div>
+</section>
+
+<!-- Категории -->
+<section class="container my-5">
+    <h3 class="mb-4 text-center">Категории</h3>
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <a href="#" class="text-decoration-none text-dark">
+
+                <img src="/img/KategSoap.jpg" class="w-100 category-img"  alt="Уход за лицом">
+                <h5 class="mt-2">Уход за лицом</h5>
+            </a>
+        </div>
+        <div class="col-md-4 mb-4">
+            <a href="#" class="text-decoration-none text-dark">
+                <img src="/img/KategKocmetika.jpg" class="w-100 category-img"  alt="Макияж">
+                <h5 class="mt-2">Макияж</h5>
+            </a>
+        </div>
+        <div class="col-md-4 mb-4">
+            <a href="#" class="text-decoration-none text-dark">
+                <img src="/img/KategParfum.jpg" class="w-100 category-img"  alt="Парфюмерия">
+
+                <h5 class="mt-2">Парфюмерия</h5>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Популярные товары -->
+<section class="container my-5" id="popular">
+    <h3 class="mb-4 text-center">Популярные товары</h3>
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img  src="/img/Ckrab.jpg"
+                     class="card-img-top product-img" alt="Товар 1">
+
+                <div class="card-body text-center">
+                    <h5 class="card-title"> Скраб LUX</h5>
+                    <p class="card-text text-muted">599 ₽</p>
+                    <a href="#" class="btn btn-outline-dark btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img  src="/img/Krem.jpg" class="card-img-top product-img" alt="Товар 2">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Тональная основа</h5>
+                    <p class="card-text text-muted">890 ₽</p>
+                    <a href="#" class="btn btn-outline-dark btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img  src="/img/Locion.jpg"
+                         class="card-img-top product-img" alt="Товар 3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Набор для бровей</h5>
+                    <p class="card-text text-muted">499 ₽</p>
+                    <a href="#" class="btn btn-outline-dark btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img  src="/img/Parfum.jpg"
+                        class="card-img-top product-img" alt="Товар 4">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Парфюм "Aroma"</h5>
+                    <p class="card-text text-muted">1290 ₽</p>
+                    <a href="#" class="btn btn-outline-dark btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-white py-4 text-center">
+    <p class="mb-2">© 2025 Магазин косметики. Все права защищены.</p>
+    <a href="#" class="text-white mx-2">Instagram</a>
+    <a href="#" class="text-white mx-2">Facebook</a>
+    <a href="#" class="text-white mx-2">VK</a>
+</footer>
+
+</body>
+</html>
