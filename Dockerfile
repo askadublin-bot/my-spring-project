@@ -1,14 +1,12 @@
-# Берём официальный образ Java 17
-FROM eclipse-temurin:17-jdk-alpine
-
-# Создаем рабочую папку внутри контейнера
+# Этап 1: Сборка проекта с помощью Maven
+FROM maven:3.8.4-openjdk-17 AS build
 WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
 
-# Автоматически копируем собранный jar-файл из папки target
-COPY target/*.jar app.jar
-
-# Указываем порт приложения
+# Этап 2: Запуск готового приложения
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8081
-
-# Команда для запуска
 ENTRYPOINT ["java", "-jar", "app.jar"]
